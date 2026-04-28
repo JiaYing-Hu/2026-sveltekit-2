@@ -4,4 +4,5 @@
 @import "tokens/layout.css";
 @import "tokens/sizes.css";  
 @import "tokens/radius.css";
+@import "tokens/easing.css";
 @import "tokens/motion.css";
