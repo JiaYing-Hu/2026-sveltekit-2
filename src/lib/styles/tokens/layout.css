@@ -1,0 +1,21 @@
+:root {
+	--content-max-width: 58rem;
+	--hero-max-width: 42rem;
+
+	/* Project rail */
+	--project-columns: 2;
+	--project-card-ratio: 5 / 3;
+	--project-card-min-height: 11rem;
+
+	/* Header */
+	--header-height: 2.75rem;
+	--header-gap: var(--space-6);
+
+	/* Controls */
+	--chip-height: 1.6rem;
+	--pager-height: 2rem;
+
+	/* Breakpoints */
+	--breakpoint-tablet: 64rem;
+	--breakpoint-mobile: 40rem;
+}

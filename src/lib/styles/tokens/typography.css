@@ -2,5 +2,35 @@
 	--font-primary: 'Satoshi', sans-serif;
     --font-secondary: 'Inter', sans-serif;
 
-    font-feature-settings: "liga" 1, "calt" 1; /* fix for chrome */
+    /* Font sizes */
+    --text-xs: 0.75rem;
+    --text-sm: 0.875rem;
+    --text-base: 1rem;
+    --text-lg: 1.125rem;
+    --text-xl: clamp(1.5rem, 2vw, 2rem);
+
+    /* Semantic type scale for this page */
+    --text-nav: var(--text-sm);
+    --text-body: var(--text-base);
+    --text-caption: var(--text-xs);
+    --text-chip: var(--text-xs);
+    --text-hero: var(--text-xl);
+
+    /* Weights */
+    --weight-regular: 400;
+    --weight-medium: 500;
+    --weight-semibold: 600;
+
+    /* Line heights */
+    --leading-tight: 1.1;
+    --leading-normal: 1.4;
+    --leading-relaxed: 1.6;
+
+    /* Letter spacing */
+    --tracking-tight: -0.01em;
+    --tracking-normal: 0;
+    --tracking-wide: 0.04em;
+
+    font-feature-settings: "liga" 1, "calt" 1;
 }
+
