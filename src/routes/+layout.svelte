@@ -17,7 +17,7 @@
 
 	<!-- Inter font -->
 	<link rel="preconnect" href="https://fonts.bunny.net/" >
-	<link rel="preconnect" href="https://fonts.bunny.net/" crossorigin>
+	<link rel="preconnect" href="https://fonts.bunny.net/" crossorigin="anonymous">
 	<link href="https://fonts.bunny.net/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap" rel="stylesheet">
 </svelte:head>
 
