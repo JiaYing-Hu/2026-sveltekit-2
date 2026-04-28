@@ -1,22 +1,22 @@
 <script>
+	import CategoryFilter from '$lib/components/landing/CategoryFilter.svelte';
 	import Footer from '$lib/components/landing/Footer.svelte';
 	import HeroHeadline from '$lib/components/landing/HeroHeadline.svelte';
 	import PaginationControl from '$lib/components/landing/PaginationControl.svelte';
 	import ProjectsGrid from '$lib/components/landing/ProjectsGrid.svelte';
 	import TopHeader from '$lib/components/landing/TopHeader.svelte';
-	import YearFilter from '$lib/components/landing/YearFilter.svelte';
 	import { getProjects } from '$lib/content/projects';
 
+	const categories = ['Forest', 'Water', 'Mountain'];
 	const allProjects = getProjects();
-	const years = [...new Set(allProjects.map((project) => project.year))].sort((a, b) => b - a);
 
-	let activeYear = $state(years[0] ?? null);
+	let activeCategory = $state(categories[0]);
 	let currentPage = $state(1);
 
 	const pageSize = 4;
 
 	const filteredProjects = $derived(
-		activeYear === null ? allProjects : allProjects.filter((project) => project.year === activeYear)
+		allProjects.filter((project) => project.category === activeCategory)
 	);
 
 	const totalPages = $derived(Math.max(1, Math.ceil(filteredProjects.length / pageSize)));
@@ -25,10 +25,10 @@
 		filteredProjects.slice((currentPage - 1) * pageSize, currentPage * pageSize)
 	);
 
-	/** @param {number} year */
-	function selectYear(year) {
-		if (activeYear === year) return;
-		activeYear = year;
+	/** @param {string} category */
+	function selectCategory(category) {
+		if (activeCategory === category) return;
+		activeCategory = category;
 		currentPage = 1;
 	}
 
@@ -44,7 +44,7 @@
 		<HeroHeadline />
 
 		<section class="projects-area" aria-label="Project listing">
-			<YearFilter {years} {activeYear} onSelect={selectYear} />
+			<CategoryFilter {categories} {activeCategory} onSelect={selectCategory} />
 
 			{#if paginatedProjects.length > 0}
 				<ProjectsGrid projects={paginatedProjects} />

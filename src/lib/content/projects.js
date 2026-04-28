@@ -2,8 +2,23 @@ const modules = import.meta.glob('/src/lib/content/projects/*.md', { eager: true
 
 /**
  * @typedef {object} ProjectModule
- * @property {{ slug?: string; title?: string; year?: number; order?: number; coverTone?: string }} [metadata]
+ * @property {{ slug?: string; title?: string; year?: number; order?: number; coverTone?: string; category?: string }} [metadata]
  */
+
+/** @param {string} title */
+function inferCategory(title) {
+	const normalized = title.toLowerCase();
+
+	if (normalized.includes('river') || normalized.includes('lake') || normalized.includes('tide') || normalized.includes('fjord')) {
+		return 'Water';
+	}
+
+	if (normalized.includes('arctic') || normalized.includes('dune') || normalized.includes('stone') || normalized.includes('mountain')) {
+		return 'Mountain';
+	}
+
+	return 'Forest';
+}
 
 export function getProjects() {
 	return Object.entries(modules)
@@ -11,13 +26,16 @@ export function getProjects() {
 			const typedModule = /** @type {ProjectModule} */ (module);
 			const metadata = typedModule.metadata ?? {};
 			const slugFromPath = path.split('/').pop()?.replace('.md', '') ?? '';
+			const title = metadata.title ?? 'Untitled Project';
+			const category = metadata.category ?? inferCategory(title);
 
 			return {
 				slug: metadata.slug ?? slugFromPath,
-				title: metadata.title ?? 'Untitled Project',
+				title,
 				year: Number(metadata.year ?? 0),
 				order: Number(metadata.order ?? 999),
-				coverTone: metadata.coverTone ?? '#ecefe9'
+				coverTone: metadata.coverTone ?? '#ecefe9',
+				category
 			};
 		})
 		.sort((a, b) => {

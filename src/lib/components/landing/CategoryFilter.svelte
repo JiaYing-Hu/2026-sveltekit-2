@@ -1,22 +1,22 @@
 <script>
-	let { years = [], activeYear, onSelect } = $props();
+	let { categories = [], activeCategory, onSelect } = $props();
 </script>
 
-<section class="year-filter" aria-label="Project year filter">
-	{#each years as year}
+<section class="category-filter" aria-label="Project category filter">
+	{#each categories as category}
 		<button
 			type="button"
-			class:active={year === activeYear}
-			onclick={() => onSelect?.(year)}
-			aria-pressed={year === activeYear}
+			class:active={category === activeCategory}
+			onclick={() => onSelect?.(category)}
+			aria-pressed={category === activeCategory}
 		>
-			{year}
+			{category}
 		</button>
 	{/each}
 </section>
 
 <style>
-	.year-filter {
+	.category-filter {
 		display: flex;
 		align-items: center;
 		gap: var(--chip-gap);
