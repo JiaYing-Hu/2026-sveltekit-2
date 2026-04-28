@@ -1,5 +1,5 @@
 <header class="top-header">
-	<div class="brand">W-D</div>
+	<a href="/" class="brand-link">W-D</a>
 	<nav aria-label="Primary" class="nav">
 		<a href="/about" class="nav-link">About</a>
 		<a href="https://instagram.com/webdesign_ddc" class="nav-link" rel="noreferrer" target="_blank">@webdesign_ddc</a>
@@ -15,13 +15,15 @@
 		gap: var(--header-gap);
 	}
 
-	.brand {
+	.brand-link {
+		text-decoration: none;
 		font-family: var(--font-primary);
 		font-size: var(--text-nav);
 		font-weight: var(--weight-medium);
 		line-height: var(--leading-tight);
 		letter-spacing: var(--tracking-tight);
 		color: var(--color-text-primary);
+		transition: var(--transition-color);
 	}
 
 	.nav {
@@ -40,10 +42,12 @@
 		transition: var(--transition-color);
 	}
 
+	.brand-link:hover,
 	.nav-link:hover {
-		color: var(--color-text-primary);
+		color: var(--color-brand-400);
 	}
 
+	.brand-link:focus-visible,
 	.nav-link:focus-visible {
 		outline: 2px solid var(--color-focus-ring);
 		outline-offset: 4px;
