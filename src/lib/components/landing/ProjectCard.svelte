@@ -1,7 +1,7 @@
 <script>
 	let { project } = $props();
 
-	const showYear = $derived(project.category !== 'Forest');
+	const showYear = $derived(project.category === 'Mountain');
 	const hasImage = $derived(Boolean(project.coverImage));
 </script>
 
