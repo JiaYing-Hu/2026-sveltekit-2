@@ -1,7 +1,6 @@
 <script>
 	let { project } = $props();
 
-	const showYear = $derived(project.category === 'Mountain');
 	const hasImage = $derived(Boolean(project.coverImage));
 </script>
 
@@ -20,9 +19,6 @@
 	</div>
 	<p class="caption">
 		{project.title}
-		{#if showYear}
-			<span>/ {project.year}</span>
-		{/if}
 	</p>
 </article>
 
@@ -92,7 +88,4 @@
 		color: var(--color-text-secondary);
 	}
 
-	.caption span {
-		color: var(--color-text-muted);
-	}
 </style>

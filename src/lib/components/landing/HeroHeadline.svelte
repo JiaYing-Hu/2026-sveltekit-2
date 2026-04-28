@@ -48,10 +48,12 @@
 		width: min(100%, 72rem);
 		height: var(--hero-media-height);
 		border-radius: var(--radius-lg);
-		background:
-			radial-gradient(circle at 68% 28%, rgb(255 223 140 / 0.42), transparent 35%),
-			radial-gradient(circle at 30% 76%, rgb(96 130 110 / 0.28), transparent 46%),
-			linear-gradient(175deg, #d7d2be 0%, #bec8b8 46%, #a7b6ad 100%);
+		background-image: url('/images/hero/hero-main.png');
+		background-size: cover;
+		background-position: center 42%;
+		background-repeat: no-repeat;
+		background-color: #b8c2b4;
+		filter: saturate(0.88) contrast(0.94);
 		position: relative;
 		overflow: hidden;
 	}
@@ -65,12 +67,16 @@
 
 	.hero-atmosphere::before {
 		background:
+			radial-gradient(circle at 68% 28%, rgb(255 223 140 / 0.42), transparent 35%),
+			radial-gradient(circle at 30% 76%, rgb(96 130 110 / 0.28), transparent 46%),
 			repeating-radial-gradient(circle at 15% 15%, rgb(255 255 255 / 0.12) 0 1px, transparent 1px 8px),
-			linear-gradient(180deg, rgb(255 255 255 / 0.12), rgb(0 0 0 / 0.08));
+			linear-gradient(180deg, rgb(255 255 255 / 0.12), rgb(18 28 23 / 0.12));
 		mix-blend-mode: soft-light;
 	}
 
 	.hero-atmosphere::after {
-		background: linear-gradient(180deg, transparent 0%, rgb(255 255 255 / 0.28) 100%);
+		background:
+			linear-gradient(180deg, rgb(245 245 240 / 0.08) 0%, rgb(245 245 240 / 0.32) 100%),
+			radial-gradient(circle at 82% 12%, rgb(209 224 200 / 0.18), transparent 42%);
 	}
 </style>
