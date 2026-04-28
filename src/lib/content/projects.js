@@ -20,6 +20,17 @@ function inferCategory(title) {
 	return 'Forest';
 }
 
+/** @param {string} value */
+function normalizeCategory(value) {
+	const normalized = value.trim().toLowerCase();
+
+	if (normalized === 'forest') return 'Forest';
+	if (normalized === 'water') return 'Water';
+	if (normalized === 'mountain') return 'Mountain';
+
+	return 'Forest';
+}
+
 export function getProjects() {
 	return Object.entries(modules)
 		.map(([path, module]) => {
@@ -27,7 +38,8 @@ export function getProjects() {
 			const metadata = typedModule.metadata ?? {};
 			const slugFromPath = path.split('/').pop()?.replace('.md', '') ?? '';
 			const title = metadata.title ?? 'Untitled Project';
-			const category = metadata.category ?? inferCategory(title);
+			const rawCategory = metadata.category ?? inferCategory(title);
+			const category = normalizeCategory(String(rawCategory));
 
 			return {
 				slug: metadata.slug ?? slugFromPath,
