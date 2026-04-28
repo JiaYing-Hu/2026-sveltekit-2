@@ -1,0 +1,17 @@
+:root{
+    --base-size:1rem;
+
+    --size-1:  calc(var(--base-size) * 0.25rem); 
+    --size-2:  calc(var(--base-size) * 0.5rem);
+    --size-3:  calc(var(--base-size) * 0.75rem);
+    --size-4:  calc(var(--base-size) * 1rem);
+    --size-5:  calc(var(--base-size) * 1.5rem);
+    --size-6:  calc(var(--base-size) * 2rem);
+    --size-7:  calc(var(--base-size) * 2.5rem);
+    --size-8: calc(var(--base-size) * 3.5rem);
+    --size-9: calc(var(--base-size) * 4.5rem);
+    --size-10: calc(var(--base-size) * 5rem);
+    --size-10: calc(var(--base-size) * 10rem);
+
+
+}
