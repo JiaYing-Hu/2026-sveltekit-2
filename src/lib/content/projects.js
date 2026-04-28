@@ -2,7 +2,7 @@ const modules = import.meta.glob('/src/lib/content/projects/*.md', { eager: true
 
 /**
  * @typedef {object} ProjectModule
- * @property {{ slug?: string; title?: string; year?: number; order?: number; coverTone?: string; category?: string }} [metadata]
+ * @property {{ slug?: string; title?: string; year?: number; order?: number; coverTone?: string; category?: string; coverImage?: string }} [metadata]
  */
 
 /** @param {string} title */
@@ -47,6 +47,7 @@ export function getProjects() {
 				year: Number(metadata.year ?? 0),
 				order: Number(metadata.order ?? 999),
 				coverTone: metadata.coverTone ?? '#ecefe9',
+				coverImage: metadata.coverImage ?? '',
 				category
 			};
 		})
