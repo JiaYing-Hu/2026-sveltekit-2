@@ -51,44 +51,61 @@
 
 	/* Named colors (light defaults) */
 	--color-page-bg: var(--hex-neutral-50);
-	--color-surface: var(--hex-neutral-50);
-	--color-surface-muted: var(--hex-neutral-100);
+	--color-surface: #f4f5f1;
+	--color-surface-muted: #ebeee6;
 	--color-card-bg: var(--hex-neutral-50);
-	--color-text-primary: var(--hex-neutral-800);
-	--color-text-secondary: var(--hex-neutral-700);
-	--color-text-muted: var(--hex-neutral-600);
+	--color-text-primary: #22261f;
+	--color-text-secondary: #3f463a;
+	--color-text-muted: #656d5f;
 	--color-border-subtle: var(--hex-neutral-200);
-	--color-chip-active-bg: var(--hex-brand-600);
+	--color-chip-active-bg: var(--hex-brand-700);
 	--color-chip-active-text: var(--hex-neutral-100);
 	--color-chip-idle-bg: transparent;
-	--color-chip-idle-text: var(--hex-neutral-700);
-	--color-focus-ring: var(--hex-brand-400);
+	--color-chip-idle-text: #555d50;
+	--color-focus-ring: var(--hex-brand-500);
+
+	/* Backward-compatible semantic aliases */
+	--color-canvas: var(--color-page-bg);
+	--color-ink: var(--color-text-primary);
+	--color-ink-secondary: var(--color-text-secondary);
+	--color-ink-inverted: var(--hex-neutral-50);
+	--color-link: var(--hex-brand-600);
+	--color-filter-hover: var(--hex-neutral-100);
+	--color-filter-selected: var(--hex-brand-700);
 
 	color-scheme: light;
 }
 
 :root[data-theme='light'] {
 	--color-page-bg: var(--hex-neutral-50);
-	--color-surface: var(--hex-neutral-50);
-	--color-surface-muted: var(--hex-neutral-100);
+	--color-surface: #f4f5f1;
+	--color-surface-muted: #ebeee6;
 	--color-card-bg: var(--hex-neutral-50);
-	--color-text-primary: var(--hex-neutral-800);
-	--color-text-secondary: var(--hex-neutral-700);
-	--color-text-muted: var(--hex-neutral-600);
+	--color-text-primary: #22261f;
+	--color-text-secondary: #3f463a;
+	--color-text-muted: #656d5f;
 	--color-border-subtle: var(--hex-neutral-200);
-	--color-chip-active-bg: var(--hex-brand-600);
+	--color-chip-active-bg: var(--hex-brand-700);
 	--color-chip-active-text: var(--hex-neutral-100);
 	--color-chip-idle-bg: transparent;
-	--color-chip-idle-text: var(--hex-neutral-700);
-	--color-focus-ring: var(--hex-brand-400);
+	--color-chip-idle-text: #555d50;
+	--color-focus-ring: var(--hex-brand-500);
+
+	--color-canvas: var(--color-page-bg);
+	--color-ink: var(--color-text-primary);
+	--color-ink-secondary: var(--color-text-secondary);
+	--color-ink-inverted: var(--hex-neutral-50);
+	--color-link: var(--hex-brand-600);
+	--color-filter-hover: var(--hex-neutral-100);
+	--color-filter-selected: var(--hex-brand-700);
 
 	color-scheme: light;
 }
 
 :root[data-theme='dark'] {
 	--color-page-bg: var(--hex-neutral-900);
-	--color-surface: var(--hex-neutral-800);
-	--color-surface-muted: var(--hex-neutral-700);
+	--color-surface: #1a1f1a;
+	--color-surface-muted: #2a3029;
 	--color-card-bg: var(--hex-neutral-100);
 	--color-text-primary: var(--hex-neutral-50);
 	--color-text-secondary: var(--hex-neutral-200);
@@ -100,14 +117,22 @@
 	--color-chip-idle-text: var(--hex-neutral-200);
 	--color-focus-ring: var(--hex-brand-400);
 
+	--color-canvas: var(--color-page-bg);
+	--color-ink: var(--color-text-primary);
+	--color-ink-secondary: var(--color-text-secondary);
+	--color-ink-inverted: var(--hex-neutral-900);
+	--color-link: var(--hex-brand-300);
+	--color-filter-hover: var(--hex-neutral-800);
+	--color-filter-selected: var(--hex-brand-600);
+
 	color-scheme: dark;
 }
 
 @media screen and (prefers-color-scheme: dark) {
 	:root:not([data-theme='light']) {
 		--color-page-bg: var(--hex-neutral-900);
-		--color-surface: var(--hex-neutral-800);
-		--color-surface-muted: var(--hex-neutral-700);
+		--color-surface: #1a1f1a;
+		--color-surface-muted: #2a3029;
 		--color-card-bg: var(--hex-neutral-100);
 		--color-text-primary: var(--hex-neutral-50);
 		--color-text-secondary: var(--hex-neutral-200);
@@ -118,6 +143,14 @@
 		--color-chip-idle-bg: transparent;
 		--color-chip-idle-text: var(--hex-neutral-200);
 		--color-focus-ring: var(--hex-brand-400);
+
+		--color-canvas: var(--color-page-bg);
+		--color-ink: var(--color-text-primary);
+		--color-ink-secondary: var(--color-text-secondary);
+		--color-ink-inverted: var(--hex-neutral-900);
+		--color-link: var(--hex-brand-300);
+		--color-filter-hover: var(--hex-neutral-800);
+		--color-filter-selected: var(--hex-brand-600);
 
 		color-scheme: dark;
 	}

@@ -1,10 +1,10 @@
 :root {
-	--ease-standard: cubic-bezier(0.2, 0.7, 0.2, 1);
-	--ease-emphasis: cubic-bezier(0.22, 1, 0.36, 1);
-	--dur-fast: 120ms;
-	--dur-base: 180ms;
-	--dur-slow: 280ms;
+	--ease-standard: var(--ease-out-quart);
+	--ease-emphasis: cubic-bezier(0.25, 1, 0.3, 1);
+	--dur-fast: 220ms;
+	--dur-base: 420ms;
+	--dur-slow: 820ms;
 
-	--transition-color: color var(--dur-fast) var(--ease-standard), background-color var(--dur-fast) var(--ease-standard), border-color var(--dur-fast) var(--ease-standard);
-	--transition-transform: transform var(--dur-base) var(--ease-emphasis);
+	--transition-color: color var(--dur-base) var(--ease-standard), background-color var(--dur-base) var(--ease-standard), border-color var(--dur-base) var(--ease-standard);
+	--transition-transform: transform var(--dur-slow) var(--ease-emphasis), filter var(--dur-slow) var(--ease-emphasis), opacity var(--dur-base) var(--ease-standard);
 }

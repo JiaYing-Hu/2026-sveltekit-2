@@ -13,6 +13,8 @@
 		align-items: center;
 		justify-content: space-between;
 		gap: var(--header-gap);
+		padding-bottom: var(--space-2);
+		border-bottom: 1px solid color-mix(in srgb, var(--color-border-subtle) 88%, transparent);
 	}
 
 	.brand-link {
@@ -21,7 +23,7 @@
 		font-size: var(--text-nav);
 		font-weight: var(--weight-medium);
 		line-height: var(--leading-tight);
-		letter-spacing: var(--tracking-tight);
+		letter-spacing: var(--tracking-wide);
 		color: var(--color-text-primary);
 		transition: var(--transition-color);
 	}
@@ -39,12 +41,33 @@
 		line-height: var(--leading-normal);
 		color: var(--color-text-secondary);
 		text-decoration: none;
+		text-transform: uppercase;
+		letter-spacing: var(--tracking-wide);
+		font-size: 0.75rem;
 		transition: var(--transition-color);
+		position: relative;
 	}
 
 	.brand-link:hover,
 	.nav-link:hover {
-		color: var(--color-brand-400);
+		color: var(--color-link);
+	}
+
+	.nav-link::after {
+		content: '';
+		position: absolute;
+		left: 0;
+		right: 0;
+		bottom: -0.2rem;
+		height: 1px;
+		background: currentcolor;
+		transform: scaleX(0);
+		transform-origin: left;
+		transition: transform var(--dur-slow) var(--ease-standard);
+	}
+
+	.nav-link:hover::after {
+		transform: scaleX(1);
 	}
 
 	.brand-link:focus-visible,

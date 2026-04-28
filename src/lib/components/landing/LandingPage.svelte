@@ -66,9 +66,11 @@
 
 	.landing-page {
 		min-height: 100vh;
-		padding: var(--page-pad-block-start) var(--page-pad-inline) var(--space-10);
+		padding: var(--page-pad-block-start) var(--page-pad-inline) var(--space-16);
 		background:
-			radial-gradient(circle at 80% 0%, rgb(123 144 89 / 0.1), transparent 35%),
+			repeating-radial-gradient(circle at 10% 12%, rgb(70 82 62 / 0.08) 0 1px, transparent 1px 8px),
+			radial-gradient(circle at 78% -6%, rgb(142 170 130 / 0.18), transparent 32%),
+			radial-gradient(circle at 14% 72%, rgb(189 205 185 / 0.2), transparent 36%),
 			var(--color-page-bg);
 	}
 
@@ -81,7 +83,7 @@
 
 	.projects-area {
 		display: grid;
-		gap: var(--space-4);
+		gap: var(--space-6);
 	}
 
 	.empty-state {

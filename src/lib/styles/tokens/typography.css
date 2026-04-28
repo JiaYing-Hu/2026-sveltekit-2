@@ -1,19 +1,20 @@
 :root {
 	--font-primary: 'Satoshi', sans-serif;
     --font-secondary: 'Inter', sans-serif;
+    --font-editorial: 'Cormorant Garamond', serif;
 
     /* Font sizes */
     --text-xs: 0.75rem;
     --text-sm: 0.875rem;
     --text-base: 1rem;
     --text-lg: 1.125rem;
-    --text-xl: clamp(1.5rem, 2vw, 2rem);
+    --text-xl: clamp(1.875rem, 3.2vw, 3.125rem);
 
     /* Semantic type scale for this page */
-    --text-nav: var(--text-sm);
+    --text-nav: 0.8125rem;
     --text-body: var(--text-base);
     --text-caption: var(--text-xs);
-    --text-chip: var(--text-xs);
+    --text-chip: 0.6875rem;
     --text-hero: var(--text-xl);
 
     /* Weights */
@@ -29,7 +30,7 @@
     /* Letter spacing */
     --tracking-tight: -0.01em;
     --tracking-normal: 0;
-    --tracking-wide: 0.04em;
+    --tracking-wide: 0.08em;
 
     font-feature-settings: "liga" 1, "calt" 1;
 }
