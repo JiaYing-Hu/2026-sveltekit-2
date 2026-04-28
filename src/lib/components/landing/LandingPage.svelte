@@ -1,4 +1,5 @@
 <script>
+	import Footer from '$lib/components/landing/Footer.svelte';
 	import HeroHeadline from '$lib/components/landing/HeroHeadline.svelte';
 	import PaginationControl from '$lib/components/landing/PaginationControl.svelte';
 	import ProjectsGrid from '$lib/components/landing/ProjectsGrid.svelte';
@@ -53,6 +54,7 @@
 		</section>
 
 		<PaginationControl {currentPage} {totalPages} onChange={changePage} />
+		<Footer />
 	</div>
 </main>
 
