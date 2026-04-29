@@ -1,5 +1,5 @@
 <header class="top-header">
-	<a href="/" class="brand-link">W-D</a>
+	<a href="/" class="brand-link">VERDANT</a>
 	<nav aria-label="Primary" class="nav">
 		<a href="/about" class="nav-link">About</a>
 		<a href="https://instagram.com/webdesign_ddc" class="nav-link" rel="noreferrer" target="_blank">@webdesign_ddc</a>
@@ -19,12 +19,12 @@
 
 	.brand-link {
 		text-decoration: none;
-		font-family: var(--font-primary);
-		font-size: var(--text-nav);
-		font-weight: var(--weight-medium);
+		font-family: var(--font-editorial);
+		font-size: clamp(1rem, 1.4vw, 1.2rem);
+		font-weight: var(--weight-regular);
 		line-height: var(--leading-tight);
-		letter-spacing: var(--tracking-wide);
-		color: var(--color-text-primary);
+		letter-spacing: 0.08em;
+		color: var(--color-text-secondary);
 		transition: var(--transition-color);
 	}
 
