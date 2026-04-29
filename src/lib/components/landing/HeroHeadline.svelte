@@ -31,7 +31,7 @@
 		font-weight: var(--weight-regular);
 		line-height: 1.02;
 		letter-spacing: var(--tracking-tight);
-		color: var(--color-text-primary);
+		color: #406028;
 	}
 
 	.dek {
