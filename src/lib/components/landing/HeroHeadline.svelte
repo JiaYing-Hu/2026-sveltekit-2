@@ -1,9 +1,34 @@
 <section class="hero" aria-labelledby="hero-title">
 	<p class="eyebrow">Nature Journal</p>
-	<h1 id="hero-title">Where Silence Becomes Landscape</h1>
-	<p class="dek">Un ritmo lento tra nebbia, alberi e luce morbida.</p>
+	<h1 id="hero-title">{heroContent.title}</h1>
+	<p class="dek">{heroContent.subtitle}</p>
 	<div class="hero-atmosphere" role="img" aria-label="Immersive misty landscape"></div>
 </section>
+
+<script>
+	/** @typedef {'Forest' | 'Water' | 'Mountain'} Category */
+	/** @typedef {{ title: string; subtitle: string }} MoodContent */
+
+	let { activeCategory = 'Forest' } = $props();
+
+	/** @type {Record<Category, MoodContent>} */
+	const moodContent = {
+		Forest: {
+			title: 'Where silence becomes green.',
+			subtitle: 'Soft light, moss, leaves, and quiet paths.'
+		},
+		Water: {
+			title: 'Where softness begins to flow.',
+			subtitle: 'Dew, rain, reflection, and floating bloom.'
+		},
+		Mountain: {
+			title: 'Where distance becomes calm.',
+			subtitle: 'Mist, ridges, rain, and hidden peaks.'
+		}
+	};
+
+	const heroContent = $derived(moodContent[/** @type {Category} */ (activeCategory)] ?? moodContent.Forest);
+</script>
 
 <style>
 	.hero {

@@ -1,10 +1,23 @@
 <header class="top-header">
 	<a href="/" class="brand-link">VERDANT</a>
-	<nav aria-label="Primary" class="nav">
-		<a href="/about" class="nav-link">About</a>
-		<a href="https://instagram.com/webdesign_ddc" class="nav-link" rel="noreferrer" target="_blank">@webdesign_ddc</a>
+	<nav aria-label="Mood categories" class="nav">
+		{#each categories as category}
+			<button
+				type="button"
+				class="nav-link"
+				class:active={category === activeCategory}
+				onclick={() => onSelect?.(category)}
+				aria-pressed={category === activeCategory}
+			>
+				{category}
+			</button>
+		{/each}
 	</nav>
 </header>
+
+<script>
+	let { categories = [], activeCategory, onSelect } = $props();
+</script>
 
 <style>
 	.top-header {
@@ -35,6 +48,8 @@
 	}
 
 	.nav-link {
+		border: 0;
+		background: transparent;
 		font-family: var(--font-secondary);
 		font-size: var(--text-nav);
 		font-weight: var(--weight-regular);
@@ -46,11 +61,20 @@
 		font-size: 0.75rem;
 		transition: var(--transition-color);
 		position: relative;
+		cursor: pointer;
+		opacity: 0.62;
+		padding: 0;
 	}
 
 	.brand-link:hover,
 	.nav-link:hover {
 		color: var(--color-link);
+		opacity: 0.88;
+	}
+
+	.nav-link.active {
+		color: var(--color-link);
+		opacity: 0.96;
 	}
 
 	.nav-link::after {
