@@ -2,6 +2,7 @@
 	import CategoryFilter from '$lib/components/landing/CategoryFilter.svelte';
 	import Footer from '$lib/components/landing/Footer.svelte';
 	import HeroHeadline from '$lib/components/landing/HeroHeadline.svelte';
+	import MusicToggle from '$lib/components/landing/MusicToggle.svelte';
 	import PaginationControl from '$lib/components/landing/PaginationControl.svelte';
 	import ProjectsGrid from '$lib/components/landing/ProjectsGrid.svelte';
 	import TopHeader from '$lib/components/landing/TopHeader.svelte';
@@ -39,6 +40,7 @@
 </script>
 
 <main class="landing-page">
+	<MusicToggle />
 	<div class="inner">
 		<TopHeader />
 		<HeroHeadline />
