@@ -35,7 +35,7 @@
 		display: grid;
 		justify-items: center;
 		gap: var(--space-4);
-		padding-block: clamp(var(--space-10), 10vh, var(--space-20)) var(--space-2);
+		padding-block: clamp(var(--space-4), 4vh, var(--space-10)) var(--space-2);
 	}
 
 	.eyebrow {

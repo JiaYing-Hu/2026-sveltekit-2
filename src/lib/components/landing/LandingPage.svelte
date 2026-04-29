@@ -12,19 +12,14 @@
 	const allProjects = getProjects();
 
 	let activeCategory = $state(categories[0]);
-	let currentPage = $state(1);
-
-	const pageSize = 4;
 
 	const filteredProjects = $derived(
 		allProjects.filter((project) => project.category === activeCategory)
 	);
 
-	const totalPages = $derived(Math.max(1, Math.ceil(filteredProjects.length / pageSize)));
-
-	const paginatedProjects = $derived(
-		filteredProjects.slice((currentPage - 1) * pageSize, currentPage * pageSize)
-	);
+	const currentPage = $derived(Math.max(1, categories.indexOf(activeCategory) + 1));
+	const totalPages = categories.length;
+	const paginatedProjects = $derived(filteredProjects);
 
 	const categoryClass = $derived(`mood-${activeCategory.toLowerCase()}`);
 
@@ -32,12 +27,12 @@
 	function selectCategory(category) {
 		if (activeCategory === category) return;
 		activeCategory = category;
-		currentPage = 1;
 	}
 
 	/** @param {number} page */
 	function changePage(page) {
-		currentPage = Math.min(totalPages, Math.max(1, page));
+		const clamped = Math.min(totalPages, Math.max(1, page));
+		activeCategory = categories[clamped - 1] ?? categories[0];
 	}
 </script>
 
@@ -126,7 +121,7 @@
 		margin-inline: auto;
 		display: grid;
 		gap: var(--section-gap);
-		padding-top: calc(var(--header-height) + var(--space-8));
+		padding-top: calc(var(--header-height) + var(--space-3));
 	}
 
 	.projects-area {

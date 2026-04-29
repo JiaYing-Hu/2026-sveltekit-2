@@ -1,16 +1,23 @@
 <script>
 	let { currentPage = 1, totalPages = 1, onChange } = $props();
 
-	const prevDisabled = $derived(currentPage <= 1);
-	const nextDisabled = $derived(currentPage >= totalPages);
+	function goPrev() {
+		const target = currentPage <= 1 ? totalPages : currentPage - 1;
+		onChange?.(target);
+	}
+
+	function goNext() {
+		const target = currentPage >= totalPages ? 1 : currentPage + 1;
+		onChange?.(target);
+	}
 </script>
 
 <nav class="pagination" aria-label="Pagination">
-	<button type="button" onclick={() => onChange?.(currentPage - 1)} disabled={prevDisabled} aria-label="Previous page">
+	<button type="button" onclick={goPrev} aria-label="Previous page">
 		&#8592;
 	</button>
 	<p>{currentPage} / {totalPages}</p>
-	<button type="button" onclick={() => onChange?.(currentPage + 1)} disabled={nextDisabled} aria-label="Next page">
+	<button type="button" onclick={goNext} aria-label="Next page">
 		&#8594;
 	</button>
 </nav>
@@ -39,14 +46,9 @@
 		transition: var(--transition-color);
 	}
 
-	button:hover:not(:disabled) {
+	button:hover {
 		background: var(--color-surface);
 		color: var(--color-text-primary);
-	}
-
-	button:disabled {
-		opacity: 0.45;
-		cursor: not-allowed;
 	}
 
 	button:focus-visible {
