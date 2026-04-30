@@ -2,7 +2,11 @@
 	<p class="eyebrow">Nature Journal</p>
 	<h1 id="hero-title">{heroContent.title}</h1>
 	<p class="dek">{heroContent.subtitle}</p>
-	<div class="hero-atmosphere" role="img" aria-label="Immersive misty landscape"></div>
+	<div
+		class={`hero-atmosphere ${activeCategory.toLowerCase()}`}
+		role="img"
+		aria-label={heroLabel}
+	></div>
 </section>
 
 <script>
@@ -28,6 +32,13 @@
 	};
 
 	const heroContent = $derived(moodContent[/** @type {Category} */ (activeCategory)] ?? moodContent.Forest);
+	const heroLabel = $derived(
+		activeCategory === 'Water'
+			? 'Flowing water landscape'
+			: activeCategory === 'Mountain'
+				? 'Misty mountain landscape'
+				: 'Immersive misty forest landscape'
+	);
 </script>
 
 <style>
@@ -81,6 +92,18 @@
 		filter: saturate(0.88) contrast(0.94);
 		position: relative;
 		overflow: hidden;
+	}
+
+	.hero-atmosphere.water {
+		background-image: url('/images/water/water-hero.png');
+		background-position: center 50%;
+		background-color: #b8c9c9;
+	}
+
+	.hero-atmosphere.mountain {
+		background-image: url('/images/mountain/mountain-hero.png');
+		background-position: center 44%;
+		background-color: #b7bec2;
 	}
 
 	.hero-atmosphere::before,
