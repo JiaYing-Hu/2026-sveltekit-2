@@ -2,9 +2,8 @@
 	/** @type {HTMLAudioElement | undefined} */
 	let audioEl;
 	let isPlaying = $state(false);
-	let hasStarted = $state(false);
 
-	const icon = $derived(isPlaying ? '🎵' : hasStarted ? '🔇' : '🎵');
+	const iconSrc = $derived(isPlaying ? '/images/icons/volume-2.svg' : '/images/icons/volume-x.svg');
 
 	async function toggleAudio() {
 		if (!audioEl) return;
@@ -13,7 +12,6 @@
 			audioEl.pause();
 			audioEl.muted = true;
 			isPlaying = false;
-			hasStarted = true;
 			return;
 		}
 
@@ -22,7 +20,6 @@
 		try {
 			await audioEl.play();
 			isPlaying = true;
-			hasStarted = true;
 		} catch {
 			isPlaying = false;
 		}
@@ -36,7 +33,7 @@
 	onclick={toggleAudio}
 	aria-label={isPlaying ? 'Pause ambient music' : 'Play ambient music'}
 >
-	<span class="icon" aria-hidden="true">{icon}</span>
+	<img class="icon" src={iconSrc} alt="" aria-hidden="true" width="18" height="18" />
 </button>
 
 <audio
@@ -50,24 +47,26 @@
 <style>
 	.music-toggle {
 		position: fixed;
-		top: max(var(--space-4), calc(var(--page-pad-block-start) - var(--space-2)));
+		top: calc(var(--header-height) + var(--space-4));
 		right: var(--page-pad-inline);
-		z-index: 20;
+		z-index: 80;
 		display: inline-flex;
 		align-items: center;
 		gap: var(--space-2);
 		padding: var(--space-1) var(--space-2);
 		border: 0;
 		border-radius: var(--radius-pill);
-		background: transparent;
+		background: rgb(250 250 249 / 0.72);
+		backdrop-filter: blur(4px);
 		color: var(--color-text-secondary);
-		opacity: 0.35;
+		opacity: 0.9;
 		cursor: pointer;
-		transition: color 0.3s ease, opacity 0.3s ease;
+		transition: color 0.3s ease, opacity 0.3s ease, background-color 0.3s ease;
 	}
 
 	.music-toggle:hover {
-		opacity: 0.55;
+		opacity: 1;
+		background: rgb(250 250 249 / 0.88);
 		color: var(--color-text-primary);
 	}
 
@@ -82,13 +81,16 @@
 	}
 
 	.icon {
-		font-size: 1rem;
-		line-height: 1;
+		display: block;
+		width: 1.2rem;
+		height: 1.2rem;
+		object-fit: contain;
 	}
 
 	@media (max-width: 48rem) {
 		.music-toggle {
 			padding: var(--space-1);
+			top: calc(var(--header-height) + var(--space-3));
 		}
 	}
 </style>
